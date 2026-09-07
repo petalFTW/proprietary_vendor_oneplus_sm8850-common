@@ -28309,17 +28309,6 @@ android_app_import {
 }
 
 android_app_import {
-    name: "uimgbaservice",
-    owner: "oneplus",
-    apk: "proprietary/product/app/uimgbaservice/uimgbaservice.apk",
-    certificate: "platform",
-    dex_preopt: {
-        enabled: false,
-    },
-    product_specific: true,
-}
-
-android_app_import {
     name: "uimremoteclient",
     owner: "oneplus",
     apk: "proprietary/product/app/uimremoteclient/uimremoteclient.apk",
@@ -28408,24 +28397,6 @@ android_app_import {
     },
     privileged: true,
     system_ext_specific: true,
-}
-
-dex_import {
-    name: "uimgbalibrary",
-    owner: "oneplus",
-    jars: [
-        "proprietary/product/framework/uimgbalibrary.jar",
-    ],
-    product_specific: true,
-}
-
-dex_import {
-    name: "uimgbamanagerlibrary",
-    owner: "oneplus",
-    jars: [
-        "proprietary/product/framework/uimgbamanagerlibrary.jar",
-    ],
-    product_specific: true,
 }
 
 dex_import {
@@ -28837,15 +28808,6 @@ prebuilt_etc_xml {
     name: "device_manifest_subsys.xml",
     owner: "oneplus",
     src: "proprietary/odm/etc/vintf/manifest/device_manifest_subsys.xml",
-    filename_from_src: true,
-    sub_dir: "vintf/manifest",
-    device_specific: true,
-}
-
-prebuilt_etc_xml {
-    name: "manifest_oplus_esim.xml",
-    owner: "oneplus",
-    src: "proprietary/odm/etc/vintf/manifest/manifest_oplus_esim.xml",
     filename_from_src: true,
     sub_dir: "vintf/manifest",
     device_specific: true,
@@ -30179,41 +30141,6 @@ cc_prebuilt_binary {
                 "libQSEEComAPI",
                 "vendor.oplus.hardware.biometrics.fingerprintpay-V1-ndk",
                 "libsecurity_event_dcs_vnd",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw",
-    device_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "vendor.oplus.hardware.esim@1.0-service",
-    owner: "oneplus",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/odm/bin/hw/vendor.oplus.hardware.esim@1.0-service",
-            ],
-            shared_libs: [
-                "vendor.oplus.hardware.esim-V1-ndk",
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libhardware",
-                "libcutils",
-                "libqmiservices",
-                "libqmi_cci",
-                "libxml2",
-                "libbinder_ndk",
                 "libc++",
                 "libc",
                 "libm",
