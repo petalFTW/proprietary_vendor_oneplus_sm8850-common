@@ -301,33 +301,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "hotword_plugin",
-    owner: "oneplus",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/hotword_plugin.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libcutils",
-                "liblx-osal",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "android.hardware.bluetooth.audio-impl-qti",
     owner: "oneplus",
     strip: {
@@ -17614,30 +17587,6 @@ android_app_import {
 }
 
 android_app_import {
-    name: "HotwordEnrollmentXGoogleHEXAGON_WIDEBAND",
-    owner: "oneplus",
-    apk: "proprietary/product/priv-app/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND.apk",
-    certificate: "platform",
-    dex_preopt: {
-        enabled: false,
-    },
-    privileged: true,
-    product_specific: true,
-}
-
-android_app_import {
-    name: "HotwordEnrollmentYGoogleHEXAGON_WIDEBAND",
-    owner: "oneplus",
-    apk: "proprietary/product/priv-app/HotwordEnrollmentYGoogleHEXAGON_WIDEBAND/HotwordEnrollmentYGoogleHEXAGON_WIDEBAND.apk",
-    certificate: "platform",
-    dex_preopt: {
-        enabled: false,
-    },
-    privileged: true,
-    product_specific: true,
-}
-
-android_app_import {
     name: "QCC",
     owner: "oneplus",
     apk: "proprietary/system_ext/app/QCC/QCC.apk",
@@ -17666,15 +17615,6 @@ dex_import {
     jars: [
         "proprietary/system/framework/WfdCommon.jar",
     ],
-}
-
-dex_import {
-    name: "com.android.hotwordenrollment.common.util",
-    owner: "oneplus",
-    jars: [
-        "proprietary/product/framework/com.android.hotwordenrollment.common.util.jar",
-    ],
-    product_specific: true,
 }
 
 prebuilt_etc_xml {
